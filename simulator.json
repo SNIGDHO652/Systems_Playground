@@ -1,0 +1,76 @@
+{
+  "format": "systems-playground/1",
+  "title": "Packet buffer",
+  "description": "Observe queue growth when arrivals exceed service capacity.",
+  "steps": 32,
+  "inputs": [
+    {
+      "key": "arrivals",
+      "label": "Arrivals",
+      "min": 0,
+      "max": 16,
+      "value": 6
+    },
+    {
+      "key": "service",
+      "label": "Service",
+      "min": 0,
+      "max": 16,
+      "value": 5
+    }
+  ],
+  "state": {
+    "queue": 0,
+    "drops": 0
+  },
+  "next": {
+    "queue": [
+      "min",
+      20,
+      [
+        "max",
+        0,
+        [
+          "-",
+          [
+            "+",
+            "queue",
+            "arrivals"
+          ],
+          "service"
+        ]
+      ]
+    ],
+    "drops": [
+      "+",
+      "drops",
+      [
+        "max",
+        0,
+        [
+          "-",
+          [
+            "-",
+            [
+              "+",
+              "queue",
+              "arrivals"
+            ],
+            "service"
+          ],
+          20
+        ]
+      ]
+    ]
+  },
+  "metrics": [
+    {
+      "label": "Buffered",
+      "value": "queue"
+    },
+    {
+      "label": "Dropped",
+      "value": "drops"
+    }
+  ]
+}

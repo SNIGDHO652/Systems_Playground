@@ -1,0 +1,4 @@
+# Static output only. The browser runs all application code.
+[build]
+  publish = "docs"
+  command = "exit 0"

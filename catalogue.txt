@@ -1,0 +1,264 @@
+# CPU scheduling|Which process runs next?
+1|Round robin|Change the time quantum and switch cost.|CPU timeline and ready queue|Mean response time
+1|First come, first served|Put one long job ahead of several short jobs, then reverse the order.|Gantt chart|Mean waiting time
+1|Shortest job first|Vary the accuracy of CPU burst estimates.|Predicted and actual bursts|Mean turnaround time
+1|Shortest remaining time first|Introduce a short job during a long burst.|Preemption points|Completion times
+2|Priority scheduling|Turn aging on while high-priority tasks keep arriving.|Priority history|Longest wait
+2|Multilevel feedback queues|Mix interactive tasks with CPU-bound jobs and vary the boost interval.|Queue migrations|Interactive response time
+2|Lottery scheduling|Change ticket allocations and the random seed.|Cumulative CPU shares|Deviation from target share
+2|Weighted fair scheduling|Change task weights in a virtual-runtime model.|Virtual runtime per task|CPU share
+2|Multicore load balancing|Switch between per-core queues and work stealing.|Core timelines and migrations|Idle core time
+2|CPU and I/O overlap|Vary the fraction of each task spent waiting for I/O.|CPU and device lanes|CPU utilization
+# Virtual memory|How does an address reach physical memory?
+1|Address translation|Change page size and enter a virtual address.|VPN and offset mapped to a frame|Physical address
+2|Multilevel page tables|Map sparse and contiguous regions with the same page count.|Allocated page-table tree|Page-table bytes
+2|Translation lookaside buffer|Change TLB capacity and access stride.|TLB lookup and page walk|TLB hit rate
+1|Page replacement|Replay the same page references under FIFO, LRU, Clock and offline optimal replacement.|Frame history and victims|Page faults
+1|Belady’s anomaly|Run FIFO with three and four frames on 1 2 3 4 1 2 5 1 2 3 4 5.|Paired frame histories|Fault-count difference
+2|Demand paging|Choose a cold or warm start and vary storage latency.|Fault handler timeline|Effective access time
+2|Thrashing|Increase active processes at a fixed frame budget.|Working sets and resident pages|Faults per thousand references
+2|Copy on write|Fork a process and choose which pages each child writes.|Shared frames and private copies|Frames copied
+2|Huge pages|Change page size for dense and sparse allocations.|TLB reach and unused page tails|Internal fragmentation
+3|TLB shootdowns|Unmap a shared page while other cores run the same address space.|Invalidation and acknowledgment events|Unmap latency
+# Caches and locality|Why do similar loops run at different speeds?
+1|Cache mapping|Change block size, set count and associativity.|Tag, index, offset and set contents|Hit rate
+1|Replacement policies|Replay a fixed trace with LRU, FIFO and seeded random eviction.|Victim selection|Eviction count
+1|Spatial locality|Sweep array stride from one element to multiple cache lines.|Array heatmap and fetched lines|Useful bytes per line
+1|Temporal locality|Change the distance between two uses of a block.|Reuse-distance histogram|Miss rate
+1|Matrix traversal|Compare row-major and column-major scans of row-major data.|Two traversal heatmaps|Cache misses
+2|Matrix tiling|Sweep tile sizes for matrix multiplication.|Active tiles and cache occupancy|Memory traffic
+2|Write policies|Combine write-through or write-back with allocation on a write miss or bypass.|Dirty bits and memory writes|Bytes written to memory
+2|Miss classification|Compare actual misses with a same-capacity fully associative LRU shadow cache under LRU.|Compulsory, conflict and capacity bars|Miss count by class
+2|Cache hierarchy|Vary L1, L2 and last-level cache sizes and latencies.|Request path through levels|Mean access latency
+2|Prefetching|Change stride predictability and prefetch distance.|Demand and speculative fills|Useful prefetch fraction
+# Threads and synchronization|How can the same code produce different results?
+1|Lost updates|Interleave two read, increment and store sequences by hand.|Thread lanes and shared counter|Lost increments
+1|Mutex contention|Change critical-section duration and thread count.|Lock owner and wait queue|Mean lock wait
+1|Producer and consumer|Change producer rate, consumer rate and buffer capacity.|Bounded queue and blocked threads|Blocked time
+2|Condition variables|Insert a spurious wakeup with an if guard or a while loop.|Wait set and predicate changes|Invalid consumes
+2|Readers and writers|Compare reader preference, writer preference and FIFO admission.|Concurrent readers and waiting writers|Worst writer wait
+2|Dining philosophers|Change fork order or cap concurrent diners.|Resource ownership graph|Meals per philosopher
+2|Deadlock detection|Change acquisition order for single-instance locks.|Wait-for graph with highlighted cycles|Threads in cycles
+2|Banker’s algorithm|Change maximum claims and request an additional resource.|Allocation matrix and safe sequence|Whether a safe sequence exists
+2|Priority inversion|Let a medium-priority task preempt a low-priority lock owner and toggle priority inheritance.|Effective priority timeline|High-priority blocking time
+2|Spin or sleep|Change lock-hold time and wakeup cost.|Busy, blocked and running states|CPU cycles spent waiting
+# GPU execution and CUDA|What happens to threads inside a GPU?
+1|Grid and block indexing|Change grid shape, block shape and data dimensions.|Thread coordinates over output elements|Out-of-range threads
+1|Warp formation|Change a two-dimensional block shape and select a lane.|Linear thread IDs grouped into warps|Unused lanes in the last warp
+2|Warp divergence|Change the branch predicate and path lengths.|Active lane masks by instruction|Active lane fraction
+2|Memory coalescing|Change address alignment, element width and stride.|Lane addresses grouped by memory sector|Sectors touched per warp
+2|Shared-memory bank conflicts|Vary row pitch and padding for a column read.|Distinct word requests per bank|Largest bank conflict degree
+2|Occupancy limits|Vary threads, registers and shared memory per block against a configurable SM budget.|Resident blocks and limiting resource|Theoretical occupancy
+2|Parallel reduction|Compare contiguous and interleaved reduction trees.|Active threads by stage|Work and parallel depth
+2|Tiled matrix multiplication|Vary block tiles and shared-memory reuse.|Cooperating threads loading tiles|Global bytes read
+3|Warp scheduling|Vary the number of ready warps and memory latency.|Ready, stalled and issuing warps|Issue-slot utilization
+3|Streams and events|Vary chunk size, dependencies and copy-engine count.|Copy and kernel timelines|End-to-end time
+# Digital logic and arithmetic|How does a circuit compute a result?
+1|Combinational logic|Wire gates and toggle input bits.|Gate outputs and truth table|Propagation delay
+1|Binary adders|Compare ripple carry and carry lookahead for the same operands.|Carry propagation|Critical path delay
+1|Arithmetic logic unit|Change opcode, signedness and bit width.|Registers and status flags|Overflow and carry flags
+1|Shift-and-add multiplication|Step through multiplier bits and change operands.|Partial products|Cycles to finish
+2|Booth multiplication|Compare signed operands with long runs of ones.|Recoding and accumulator shifts|Add and subtract count
+2|Binary division|Compare restoring and non-restoring division for unsigned inputs.|Partial remainder register|Arithmetic operations
+2|Floating-point rounding|Change exponent and fraction widths or rounding mode.|Aligned significands and discarded bits|Absolute rounding error
+1|Finite-state machines|Change an input sequence for a sequence detector.|State graph and clock trace|Detected patterns
+2|Setup and hold timing|Move a data transition relative to a clock edge.|Timing diagram and forbidden window|Timing slack
+2|Circuit pipelining|Insert registers at different points in a logic path.|Stage delays and overlapping inputs|Maximum clock rate
+# Instruction execution and pipelines|Where do CPU cycles go?
+1|Fetch, decode and execute|Single-step a short instruction sequence.|Program counter, datapath and registers|Register changes
+1|Instruction encoding|Modify opcode and operand fields in a small teaching ISA.|Bit fields and decoded instruction|Encoded bytes
+1|Addressing modes|Change base, index, scale and displacement.|Effective address calculation|Address accessed
+2|Single-cycle and multicycle CPUs|Change instruction mix and component delays.|Datapath use by cycle|Program time
+2|Five-stage pipeline|Fill and drain a pipeline with independent instructions.|Instruction-stage grid|Cycles per instruction
+2|Data hazards|Turn forwarding on and off for dependent instructions.|Bypass paths and bubbles|Stall cycles
+2|Load-use hazards|Insert independent work between a load and its consumer.|Operand readiness|Bubbles avoided
+2|Structural hazards|Share or separate instruction and data memory ports.|Competing stage requests|Resource stalls
+2|Control hazards|Change the stage that resolves a branch.|Flushed instructions|Cycles lost per misprediction
+2|Loop unrolling|Change the unroll factor and available registers.|Reordered loop body|Cycles per element
+# Out-of-order and speculative execution|How does hardware find parallel work?
+1|Branch prediction|Replay loops and alternating branches with static, one-bit and two-bit predictors.|Counter state transitions|Misprediction rate
+2|History-based predictors|Vary global history length and table size for a gshare model.|History register and table collisions|Prediction accuracy
+2|Branch target buffer|Change capacity and mix direct branches with different targets.|Target lookups and misses|Correct target predictions
+2|Register renaming|Rename destinations and track true and false dependencies.|Architectural-to-physical register map|False dependencies removed
+3|Scoreboarding|Change functional-unit counts and instruction dependencies.|Instruction and unit status tables|Blocked issue cycles
+3|Tomasulo scheduling|Change reservation stations, operation delays and result-bus bandwidth.|Tags, operands and broadcasts|Instructions completed per cycle
+3|Reorder buffer|Delay the oldest instruction and vary buffer depth.|Completion and retirement pointers|Retirement stalls
+3|Speculation recovery|Force a branch misprediction and restore a checkpoint.|Squashed work and restored mappings|Discarded instructions
+3|Load-store queue|Change when older store addresses become known.|Alias checks and store forwarding|Replayed loads
+3|Superscalar issue|Vary issue width and dependency-chain length.|Ready instructions and occupied slots|Retired instructions per cycle
+# DRAM and memory interconnects|How do requests compete for bandwidth?
+1|Memory organization|Change the address mapping across channels, banks, rows and columns.|Decoded physical address|Active banks
+2|Row buffers|Compare open-page and closed-page policies for sequential and random requests.|Activate, read and precharge commands|Row-hit rate
+2|DRAM scheduling|Compare arrival order with row-hit-first scheduling among ready requests.|Reordered request queue|Mean and maximum latency
+2|Bank parallelism|Change stride and bank-interleaving bits.|Bank activity timeline|Concurrent busy banks
+2|Refresh|Change refresh interval and blocking duration in a simplified model.|Unavailable bank windows|Bandwidth lost to refresh
+2|Read and write batching|Vary write queue thresholds and bus turnaround delay.|Bus direction by cycle|Read tail latency
+2|Outstanding misses|Change miss tracking capacity and memory latency.|In-flight misses|Memory-level parallelism
+2|Burst transfers|Vary setup cost, burst length and payload size.|Bus utilization timeline|Payload bandwidth
+3|On-chip networks|Change mesh size, routing and traffic patterns.|Packets and congested links|Mean hop latency
+3|NUMA placement|Move threads or pages across sockets and compare first-touch placement.|Local and remote access heatmap|Remote access fraction
+# Multicore and memory ordering|What can different cores observe?
+1|False sharing|Place independent counters in the same or separate cache lines.|Line ownership moving between cores|Invalidations
+2|MSI coherence|Step through reads and writes to a shared line.|Per-core protocol states|Bus transactions
+2|MESI coherence|Compare private read-then-write sequences with MSI.|Exclusive-to-modified transitions|Upgrade requests avoided
+3|Directory coherence|Increase core count and vary the sharer set.|Directory entries and targeted messages|Messages per write
+2|Store buffering|Compare allowed outcomes under sequential consistency and a simplified TSO model.|Per-core store buffers|Reachable final states
+2|Memory fences|Insert a fence into the store-buffering example.|Blocked and drained stores|Outcomes ruled out
+2|Acquire and release|Publish a payload with a flag and compare ordering guarantees for atomic variables.|Happens-before graph|Allowed reader observations
+2|Atomic counters|Compare one shared atomic counter with sharded counters.|Serialized updates and final merge|Updates per cycle
+3|Compare-and-swap retries|Vary overlap between competing optimistic updates.|Successful and failed attempts|Retries per success
+3|ABA problem|Reuse a node address in a toy stack and toggle a version tag.|Pointer values and node identities|Stale updates accepted
+# Processes and kernel I/O|What does the OS do for a program?
+1|Process lifecycle|Trigger dispatch, blocking, wakeup and exit.|State transition diagram|Time in each state
+1|Fork, exec and wait|Change the order of child exits and parent waits.|Process tree and zombie states|Unreaped children
+1|File descriptors|Duplicate a descriptor, fork, seek and close.|Descriptor tables and shared file offsets|Open references
+1|Pipes|Vary pipe capacity and the read and write rates.|Buffer and blocked endpoints|Time blocked
+2|System calls|Compare one call per record with batched calls.|User and kernel mode timeline|Mode transitions
+2|Context switching|Vary saved state size and cache warmup penalties.|Save, restore and resume steps|Useful CPU fraction
+2|Interrupts and polling|Change event rate, poll interval and interrupt cost.|Device and handler timeline|CPU overhead and response time
+2|Event-driven I/O|Vary the number of ready descriptors under scan-based and ready-list models.|Readiness events and callbacks|Descriptors examined
+2|Blocking and asynchronous I/O|Vary thread limits and outstanding requests.|Worker and device queues|Completed operations per second
+2|DMA transfers|Change buffer size and transfer setup overhead.|CPU, bus and device lanes|CPU time freed
+# Memory allocation and runtimes|Where does a program’s memory go?
+1|Stack frames|Call nested functions and change recursion depth.|Arguments, locals and return addresses|Peak stack bytes
+1|Object layout|Reorder fields with configurable size and alignment rules.|Byte offsets and padding|Object size
+1|Heap placement|Compare first fit, best fit and worst fit on one allocation trace.|Heap blocks and holes|Largest free block
+1|Splitting and coalescing|Change the minimum split size and coalescing policy.|Adjacent free regions|External fragmentation
+2|Buddy allocator|Allocate non-power-of-two sizes and then free them.|Binary split and merge tree|Internal fragmentation
+2|Slab allocation|Vary fixed object sizes and allocation lifetimes.|Occupied slots per slab|Unused bytes
+2|Arena allocation|Compare group resets with individual frees.|Memory retained by generation|Peak reserved memory
+1|Reference counting|Add and remove references in an object cycle.|Object graph and reference counts|Unreachable objects retained
+2|Tracing garbage collection|Move roots and compare mark-sweep with copying collection.|Reachability and object movement|Bytes scanned or copied
+2|Generational collection|Change survival rates and promotion thresholds.|Young and old regions|Pause time in the model
+# Compilers and program execution|How does source code become instructions?
+1|Tokenization|Edit a small arithmetic program with identifiers and operators.|Source spans and token stream|Token count
+1|Parsing|Change precedence and parentheses.|Abstract syntax tree|Tree depth
+1|Scope and binding|Shadow variables in nested blocks.|Symbol tables and lookup path|Binding selected per use
+2|Control-flow graphs|Change conditions, loops and early returns.|Basic blocks and traversed edges|Executed blocks
+2|Intermediate representation|Lower expressions into three-address code.|Temporaries and data dependencies|Temporary count
+2|Static single assignment|Merge different definitions at a branch join.|Renamed variables and phi nodes|Definitions reaching each use
+2|Optimization passes|Toggle constant folding, dead-code removal and common subexpression elimination.|Before and after instruction lists|Dynamic instruction count
+2|Register allocation|Change available registers and compare linear scan with graph coloring.|Live intervals and spills|Spill operations
+2|Instruction scheduling|Reorder independent operations with specified unit latencies.|Dependency graph and issue timeline|Schedule length
+2|Linking and relocation|Move code and data sections and resolve symbolic references.|Object files and patched addresses|Relocation values
+# Storage and file systems|How do bytes reach persistent storage?
+1|Disk scheduling|Compare FCFS, SSTF, SCAN, C-SCAN and LOOK on an HDD request list.|Head path across cylinders|Total seek distance
+1|File allocation|Grow and delete files under contiguous, linked and indexed allocation.|Disk block map|Blocks visited per lookup
+2|Inodes and directories|Create hard links, symbolic links and open handles, then unlink files.|Directory and inode graph|Remaining references
+2|Page cache|Replay buffered reads with and without read-ahead.|Cached and dirty file pages|Device reads
+2|Writeback|Change flush intervals and insert a simulated power loss.|Dirty and persistent data|Unflushed bytes
+3|Journaling|Interrupt a metadata update at different commit stages and replay the log.|Journal and home blocks|Recovered file-system state
+2|RAID layouts|Compare striping, mirroring and distributed parity under a disk failure.|Data and parity stripes|Usable capacity and recoverable blocks
+2|SSD address translation|Overwrite logical pages and change spare capacity.|Logical-to-physical page map|Invalid pages
+3|Flash garbage collection|Change victim selection and write locality.|Live-page copies and erase events|Write amplification
+2|Storage queue depth|Increase parallel requests with fixed device service capacity.|Submission and completion queues|Throughput and p95 latency
+# Local networks and routing|How does a packet find its destination?
+1|Ethernet switching|Move hosts or send frames to unknown destinations.|Learned MAC table and flooded ports|Forwarded frame copies
+1|ARP resolution|Expire cached entries and contact local or remote hosts.|Broadcasts and next-hop replies|Address-resolution delay
+1|Subnetting and routing|Change prefixes and enter a destination address.|Binary prefix matches|Selected next hop
+2|Spanning tree|Change bridge priorities and link costs, then remove a link.|Forwarding and blocked links|Path cost after convergence
+1|Packet forwarding|Change hop count and packet lifetime.|Per-hop headers and TTL|Delivery or expiry
+2|Distance-vector routing|Change link costs and toggle poisoned reverse after a failure.|Neighbor routing tables|Rounds to converge
+2|Link-state routing|Remove a link and rerun shortest-path computation.|Flooding events and shortest-path tree|New route cost
+2|ECMP load distribution|Vary flow sizes and available equal-cost paths.|Flows grouped by path|Busiest link utilization
+2|NAT translation|Create simultaneous connections and vary idle timeout.|Address and port mappings|Active mappings
+2|DNS resolution|Change record TTL and repeat queries through a recursive resolver.|Resolver, authoritative servers and cached answers|Upstream queries
+# Transport and queuing|Why does a fast network still feel slow?
+1|Serialization and propagation|Vary packet size, link speed and distance.|Bits in flight|End-to-end delay
+1|Stop-and-wait and sliding windows|Change window size and round-trip time.|Packets and acknowledgments in flight|Goodput
+2|Reliable delivery|Inject a packet loss under Go-Back-N and Selective Repeat.|Sequence numbers and receive buffers|Retransmissions
+2|TCP connection lifecycle|Open and close both endpoints in different orders.|Paired endpoint state diagrams|Round trips to establish a connection
+2|TCP flow control|Slow the receiver and vary receive-buffer capacity.|Advertised window and unconsumed data|Sender stall time
+2|TCP congestion control|Change link capacity, loss events and round-trip time in a Reno model.|Congestion window over time|Goodput and loss events
+2|Retransmission timeout|Inject a delay spike and vary RTT smoothing parameters.|Smoothed RTT and timeout estimates|Spurious retransmissions
+2|Bufferbloat|Increase router buffer depth under sustained load.|Queue occupancy and packet delay|p95 queueing delay
+2|Traffic shaping|Compare token and leaky buckets under bursty traffic.|Token level and output stream|Burst delay and dropped packets
+2|Queue disciplines|Mix short and large flows under FIFO and fair queuing.|Per-flow packet departures|Per-flow completion time
+# Backend services and performance|Where does a request spend its time?
+1|Service queues|Change arrival rate, service duration and worker count.|Queue length and busy workers|p95 wait
+1|Load balancing|Compare round robin, weighted routing and least connections with uneven server speeds.|Requests moving to workers|Per-server load and p95 latency
+1|Rate limiting|Replay boundary bursts under fixed, sliding and token-bucket limits.|Request decisions on a timeline|Accepted requests
+2|Thread and connection pools|Vary both limits while delaying a downstream database.|Threads waiting for connections|Throughput and timeout count
+1|Application caching|Change capacity, TTL and key popularity.|Hot keys, hits and expirations|Origin request rate
+2|Cache stampede|Expire a hot key and toggle request coalescing.|Concurrent cache fills|Duplicate origin calls
+2|Timeouts and retries|Compare immediate retries with capped exponential backoff and jitter during an outage.|Request attempts per time bucket|Attempts per original request
+2|Circuit breakers|Change failure thresholds and recovery probes.|Closed, open and half-open transitions|Calls reaching an unhealthy service
+2|Backpressure|Throttle consumers and compare bounded buffers, rejection and producer slowdown.|Queue growth and rejected work|Peak buffered items
+2|Fan-out and tail latency|Increase parallel calls with occasional slow responses.|Distributed request waterfall|p99 end-to-end latency
+# Databases and transactions|How does a database trade speed for correctness?
+1|B+ tree indexing|Insert keys in order or randomly and change node capacity.|Node splits and leaf links|Page reads per lookup
+1|Hash indexing|Change bucket count and key skew.|Buckets and overflow chains|Probes per lookup
+2|Join algorithms|Change table sizes, sortedness and memory budget for nested-loop, merge and hash joins.|Intermediate rows and partitions|Page I/O
+2|Query planning|Change predicate selectivity and index availability.|Estimated and observed plan costs|Rows scanned
+2|Buffer replacement|Compare LRU and Clock on mixed scans and point queries.|Buffer pins, evictions and dirty pages|Buffer hit rate
+2|Transaction isolation|Interleave two transactions under explicitly defined read and write rules.|Reads, writes and commits|Anomalies observed
+3|Two-phase locking|Change lock order and use strict lock release rules.|Lock table and wait-for graph|Aborted transactions
+3|MVCC snapshots|Vary transaction start times and version cleanup.|Version chains and visible records|Retained versions
+3|Write-ahead logging|Crash between log flush, commit and data-page flush in a simplified recovery model.|Log sequence and page state|Recovered values
+3|LSM compaction|Change memtable size and compare leveled and tiered compaction.|Sorted runs across levels|Write amplification
+# Distributed systems|What can nodes agree on when messages are delayed?
+1|Clock drift|Vary clock rates, network delays and synchronization intervals.|Local and reference clocks|Maximum skew
+2|Lamport clocks|Reorder messages across three processes.|Logical timestamps and message edges|Event ordering
+2|Vector clocks|Create concurrent updates before replicas synchronize.|Version vectors and causal links|Concurrent event pairs
+2|Consistent hashing|Add or remove a node and vary virtual-node count.|Key placement on a ring|Fraction of keys moved
+2|Leader and follower replication|Change replication lag and route reads to followers.|Write positions and read versions|Stale reads
+2|Read and write quorums|Change replica count and acknowledgment thresholds under a partition.|Intersecting replica sets|Completed operations and stale reads
+3|Raft elections|Change randomized timeouts and isolate a leader.|Terms, roles and votes|Election duration
+3|Raft log replication|Delay acknowledgments and disconnect the leader before or after majority replication.|Replica logs and commit indices|Committed entries
+3|Two-phase commit|Stop the coordinator after participants prepare.|Participant states and decision records|Time spent blocked
+3|Conflict-free replication|Merge independently updated grow-only counters and sets in different orders.|Replica states and merge steps|Convergence after delivery
+# Messaging and stream processing|What happens when a consumer falls behind?
+1|Work queues and publish-subscribe|Change subscriber count and delivery model.|Message copies and recipients|Deliveries per message
+2|Acknowledgments and redelivery|Fail a consumer before or after processing and acknowledgment.|Delivery and acknowledgment events|Missing or duplicate effects
+2|Consumer groups|Add consumers or partitions and rebalance assignments.|Partition ownership|Idle consumers
+2|Partition skew|Route hot and cold keys through a partitioned log.|Backlog by partition|Maximum consumer lag
+2|Batching|Change batch size and maximum wait time.|Batch assembly and dispatch|Throughput and message latency
+2|Idempotent consumers|Replay duplicate events with a bounded deduplication window.|Processed IDs and side effects|Duplicate side effects
+2|Dead-letter queues|Inject records that repeatedly fail processing and vary retry limits.|Retries and quarantined records|Healthy messages delayed
+2|Event-time windows|Compare tumbling and sliding windows on one event trace.|Overlapping windows and aggregates|Events counted per window
+3|Watermarks|Change out-of-order arrival and allowed lateness.|Event time against processing time|Late events excluded
+3|Checkpoint recovery|Change checkpoint frequency and failure time.|Saved state and replay range|Records reprocessed
+# Containers and cloud infrastructure|How do workloads share a cluster?
+1|Container image layers|Reorder frequently changing build steps.|Reused and rebuilt layers|Rebuilt bytes
+1|Namespaces|Place toy processes in shared or isolated PID and mount namespaces.|Resource visibility graph|Visible processes and mounts
+2|CPU quotas|Vary quota and period for a bursty process group.|Runnable and throttled intervals|Throttled time
+2|Memory limits|Grow a working set with optional reclaimable pages and a hard cap.|Usage, reclaim and limit events|Peak memory and failed allocations
+2|Pod placement|Compare spread and bin packing using CPU and memory requests.|Node capacity rectangles|Unscheduled pods
+2|Horizontal autoscaling|Change utilization targets, startup time and stabilization window.|Demand, ready replicas and pending replicas|Time above target
+2|Rolling deployments|Change surge, allowed unavailability and readiness delay.|Old and new replica counts|Minimum ready replicas
+2|Health probes|Inject slow starts and change readiness and liveness thresholds.|Traffic removal and restart events|Unnecessary restarts
+2|Node failure recovery|Remove a node and vary spare capacity and detection delay.|Evictions and rescheduling|Time to restore capacity
+3|Cluster autoscaling|Change node provision time and burst duration.|Pending pods and node count|Pending time and idle node-hours
+# AI training and inference systems|What limits model throughput and latency?
+1|Model memory budget|Change parameter count, precision and optimizer states.|Memory split by tensor type|Estimated bytes per device
+1|Inference batching|Change request arrival pattern, maximum batch size and timeout.|Batch formation and device use|Throughput and p95 latency
+2|Transformer attention memory|Change sequence length, head count and tile size.|Materialized and tiled attention matrices|Peak intermediate bytes
+2|KV cache capacity|Change context lengths, KV head count, batch size and precision.|Key and value blocks by sequence|Cache bytes
+2|Paged KV allocation|Change block size and mix short and long requests.|Logical sequences mapped to physical blocks|Unused block capacity
+2|Continuous batching|Compare fixed batches with admitting new sequences at token boundaries.|Sequence slots by decoding step|Tokens per second
+2|Prefill and decode|Mix long prompts with active decodes and vary prefill chunk size.|Scheduled prompt and decode tokens|Time to first token and inter-token delay
+3|Ring all-reduce|Change worker count, tensor size and link bandwidth.|Reduce-scatter and all-gather rounds|Communication time
+3|Pipeline parallelism|Change stage balance and microbatch count.|Forward and backward passes per device|Idle device fraction
+3|Model partitioning|Compare data, tensor and pipeline parallel layouts for a specified layer graph.|Per-device tensors and transfers|Peak device memory and transfer volume
+# Embedded and real-time systems|When is a computation too late?
+1|Timer prescalers|Change clock frequency, divider and reload value.|Counter and interrupt pulses|Period error
+1|Pulse-width modulation|Adjust duty cycle, counter resolution and clock rate.|Output waveform and average level|Frequency and duty resolution
+1|UART framing|Change baud mismatch, data bits and parity.|Transmit waveform and receiver sample points|Framing and parity errors
+2|SPI timing|Change clock polarity and phase at each endpoint.|Clock, select and data traces|Received bits
+2|I²C arbitration|Start two controllers with different addresses at the same time.|Shared clock and wired-AND data traces|Arbitration winner
+2|Interrupt nesting|Change priorities and interrupt arrival times.|Nested handler execution and stack use|Worst interrupt latency
+2|Real-time scheduling|Run periodic jobs under rate-monotonic and earliest-deadline-first policies.|Release times, execution and deadline markers|Missed deadlines
+2|Watchdog recovery|Inject a blocked task and vary the watchdog timeout.|Heartbeat and reset trace|Recovery delay
+2|ADC sampling|Change signal frequency, sample rate and bit depth.|Waveform, samples and quantized values|Apparent frequency and quantization error
+2|Double buffering|Vary acquisition and processing rates while swapping DMA buffers.|Buffer ownership timeline|Dropped samples
+# Accelerators and performance modeling|What would make a hardware design faster?
+1|Amdahl’s law|Change the serial fraction and number of workers.|Serial and parallel time breakdown|Predicted speedup
+1|Roofline model|Change arithmetic intensity, peak compute and bandwidth.|Workload point and performance ceilings|Attainable operations per second
+2|Systolic matrix multiplication|Change array dimensions and input matrix shape.|Operands moving through processing elements|Processing-element utilization
+2|Accelerator dataflows|Compare weight-stationary, output-stationary and input-stationary schedules for a small convolution.|Operand movement and partial sums|SRAM accesses
+2|Scratchpad sizing|Vary tile dimensions and on-chip storage capacity.|Tiles loaded and evicted|Off-chip bytes transferred
+2|Convolution lowering|Compare direct convolution with explicit im2col and matrix multiplication.|Sliding windows and expanded matrix|Temporary storage
+2|Fixed-point arithmetic|Change scale, rounding, bit width and saturation.|Quantized values and accumulator range|Numerical error and overflow count
+3|Sparse computation|Vary sparsity pattern and assignment of nonzero elements to processing units.|Load imbalance and skipped operations|Useful operations per cycle
+2|Double-buffered computation|Vary transfer time and compute time with one or two buffers.|Overlapping transfer and compute stages|Time per tile
+3|Power and frequency scaling|Change voltage, frequency and workload duty cycle using explicit power assumptions.|Power and elapsed time by operating point|Modeled energy per task
