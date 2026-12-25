@@ -1,0 +1,47 @@
+    <header>
+      <button
+        class="icon mobile"
+        id="menu"
+        aria-label="Browse simulators"
+        data-i="menu"
+      ></button>
+      <a class="brand" href="#1"
+        ><svg
+          viewBox="0 0 32 32"
+          width="32"
+          height="32"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.4"
+          stroke-linejoin="round"
+        >
+          <path d="M2 10 16 3l14 7-14 7Z" fill="#48e5be24" />
+          <path d="m2 16 14 7 14-7M2 22l14 7 14-7" /></svg
+        ><span>Systems <b>Playground</b></span></a
+      >
+      <div class="nav">
+        <a id="simTab" href="#1" data-i="chip">Simulator</a
+        ><a id="dashTab" href="#dashboard" data-i="dashboard">Dashboard</a>
+      </div>
+      <div class="spacer"></div>
+      <button id="help" class="icon" data-i="help" aria-label="Guide"></button
+      ><button id="import" data-i="plus" class="solid">Add simulator</button>
+    </header>
+    <aside>
+      <div class="search" data-i="search">
+        <input
+          id="search"
+          aria-label="Search simulators"
+          autocomplete="off"
+          placeholder="Search simulators"
+        /><kbd>/</kbd>
+      </div>
+      <nav id="tree"></nav>
+      <button id="library" data-i="box">
+        My simulators<span id="count"></span>
+      </button>
+    </aside>
+    <div id="shade"></div>
+    <main id="main"><p role="status">Loading Systems Playground…</p></main>
+    <dialog id="modal"></dialog>
+    <div id="toast" role="status"></div>

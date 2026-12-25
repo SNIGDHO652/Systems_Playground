@@ -1140,3 +1140,11 @@ code {
     grid-template-columns: repeat(4, 1fr);
   }
 }
+.trend svg { display:block; width:100%; height:110px; margin-bottom:10px }
+.panelhead h2 { overflow-wrap:anywhere }
+.field textarea, .field select, .field input { max-width:100% }
+nav a, h1, .key, .field label { overflow-wrap:anywhere }
+#chart { cursor:crosshair }
+#chart svg { font-variant-numeric:tabular-nums }
+#modal .tools { gap:10px }
+@media(max-width:600px){.cards{grid-template-columns:1fr}.field input[type="number"]{max-width:95px}}
